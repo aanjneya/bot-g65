@@ -64,6 +64,7 @@ class Rolling30sRegimeTracker:
         self.u_win: deque = deque()      # (t, u_ou)
         self.mkt_win: deque = deque()    # (t, sp_ticks, abs_dx_step)
         self.prev_x_step: Optional[float] = None
+        self.last_push_t: Optional[float] = None
         self.last_eval_t: float = -999.0
         self.regime_shift_score: float = 0.0
         self.level_break_active: bool = False
@@ -71,6 +72,9 @@ class Rolling30sRegimeTracker:
     def push_step(self, now: float, x_lag: float, y_hm: float, sp_ticks: float, u_ou_prev: Optional[float]):
         if self.x0 is None:
             self.x0 = x_lag
+        if self.last_push_t is not None and (now - self.last_push_t) < 0.10 - 1e-6:
+            return
+        self.last_push_t = now
         dx_step = 0.0 if self.prev_x_step is None else abs(x_lag - self.prev_x_step)
         self.prev_x_step = x_lag
 
@@ -190,7 +194,7 @@ class Window30RegimeGLFTBot(BlockPairGLFTBot):
         now = self.now()
         if self.t_start is None:
             self.t_start = now
-        dt = 0.20 if self.last_t is None else max(0.05, min(1.0, now - self.last_t))
+        dt = 0.20 if self.last_t is None else max(0.002, min(1.0, now - self.last_t))
         self.last_t = now
 
         cap_scale = 1.0
