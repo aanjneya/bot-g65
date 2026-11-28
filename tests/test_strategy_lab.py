@@ -20,6 +20,7 @@ from strat_top5_velocity_unpin import VelocityUnpinMakerSniper  # noqa: E402
 from strat_top6_omnibus import ApexOmnibusChampion  # noqa: E402
 from strat_top7_allweather import ApexAllWeatherBot  # noqa: E402
 from strat_top8_regime30_glft import Rolling30sRegimeTracker, Window30RegimeGLFTBot  # noqa: E402
+from strat_top9_competition import CompetitionTightBookBot, CounterpartyToxicityEngine  # noqa: E402
 
 
 ALL_SIX = [
@@ -31,6 +32,7 @@ ALL_SIX = [
     ("Top6_ApexOmnibus", ApexOmnibusChampion),
     ("Top7_ApexAllWeather", ApexAllWeatherBot),
     ("Top8_Window30RegimeGLFT", Window30RegimeGLFTBot),
+    ("Top9_CompetitionTightBook", CompetitionTightBookBot),
 ]
 
 

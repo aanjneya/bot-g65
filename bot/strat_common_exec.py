@@ -148,7 +148,7 @@ class SmartOptibookEngine:
 
     def budget(self, reserve: int = 0) -> int:
         t = self.now()
-        while self.req_ts and t - self.req_ts[0] >= 1.0 - 1e-9:
+        while self.req_ts and t - self.req_ts[0] >= 1.005:
             self.req_ts.popleft()
         return max(0, self.MAX_REQ - reserve - len(self.req_ts))
 

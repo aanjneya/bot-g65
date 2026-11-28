@@ -567,8 +567,11 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
     mod = __import__(mod_name)
     cls = getattr(mod, cls_name)
 
+    captured_ticks: Dict[str, List[Any]] = {s: [] for s in ("AMD", "AVGO", "CRWV", "MU", "NBIS", "NVDA", "SNDK", "VRT")}
+
     def _wrap_safe_exchange(ex_obj: Any) -> Any:
         orig_insert = ex_obj.insert_order
+        orig_poll_ticks = getattr(ex_obj, "poll_new_trade_ticks", None)
         last_tight_mid: Dict[str, float] = {}
 
         def safe_insert_order(inst, *, price, volume, side, order_type="limit"):
@@ -582,6 +585,15 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
                 hi = round(ref + max_dev, 1)
                 price = round(max(lo, min(hi, float(price))), 1)
             return orig_insert(inst, price=price, volume=volume, side=side, order_type=order_type)
+
+        if orig_poll_ticks is not None:
+            def tee_poll_trade_ticks(inst):
+                tks = orig_poll_ticks(inst) or []
+                if tks:
+                    captured_ticks.setdefault(inst, []).extend(tks)
+                return tks
+
+            ex_obj.poll_new_trade_ticks = tee_poll_trade_ticks
 
         ex_obj.insert_order = safe_insert_order
         return ex_obj
@@ -648,7 +660,13 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
             if mlog is not None and (now_m - last_csv_t) >= 0.20:
                 last_csv_t = now_m
                 books_snap = {s: exchange.get_last_price_book(s) for s in insts}
-                mlog.record(books_snap, {}, [])
+                if not getattr(strat, "POLLS_TRADE_TICKS", False) and hasattr(exchange, "poll_new_trade_ticks"):
+                    for s in insts:
+                        exchange.poll_new_trade_ticks(s)
+                ticks_snap = {s: list(v) for s, v in captured_ticks.items() if v}
+                for v in captured_ticks.values():
+                    v.clear()
+                mlog.record(books_snap, ticks_snap, [])
 
             if (now_m - last_log_t) >= 8.0 or (cfg.mock_mode and ticks % 50 == 0):
                 last_log_t = now_m

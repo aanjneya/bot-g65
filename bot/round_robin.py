@@ -61,11 +61,11 @@ OTHER_LAB_STRATEGIES = [
 ]
 
 FINALISTS_5 = [
+    "strat_top9_competition:CompetitionTightBookBot",
     "strat_top8_regime30_glft:Window30RegimeGLFTBot",
     "strat_top3_pair_glft:BlockPairGLFTBot",
     "strat_top7_allweather:ApexAllWeatherBot",
     "strat_top1_blind_kalman:BlindGraphKalmanBot",
-    "strat_top4_micro_obi:StudentBookMicroPennyBot",
 ]
 
 
