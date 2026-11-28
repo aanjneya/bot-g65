@@ -1,0 +1,137 @@
+nohup: ignoring input
+2026-11-28 16:18:27,022 [INFO] Connecting to Optibook Exchange (env/default config)
+2026-11-28 16:18:27,023 [INFO] Background thread started
+2026-11-28 16:18:27,036 [INFO] Connected to 2026-hackatum.optibook.net:7001
+2026-11-28 16:18:27,037 [INFO] Connected to 2026-hackatum.optibook.net:8001
+2026-11-28 16:18:27,041 [INFO] InfoClient subscribed to 2026-hackatum.optibook.net:7001
+2026-11-28 16:18:27,295 [INFO] === ROUND START: strat_top1_blind_kalman:BlindGraphKalmanBot (8.0 min, mock=False) ===
+2026-11-28 16:18:34,880 [INFO] [BlindGraphKalmanBot] t=8s/480s pnl=-5.00 gross=100
+2026-11-28 16:18:42,577 [INFO] [BlindGraphKalmanBot] t=15s/480s pnl=-4.05 gross=81
+2026-11-28 16:18:50,341 [INFO] [BlindGraphKalmanBot] t=23s/480s pnl=-412.55 gross=167
+2026-11-28 16:18:58,173 [INFO] [BlindGraphKalmanBot] t=31s/480s pnl=-323.20 gross=280
+2026-11-28 16:19:05,962 [INFO] [BlindGraphKalmanBot] t=39s/480s pnl=-288.30 gross=364
+2026-11-28 16:19:13,712 [INFO] [BlindGraphKalmanBot] t=46s/480s pnl=-291.70 gross=260
+2026-11-28 16:19:21,447 [INFO] [BlindGraphKalmanBot] t=54s/480s pnl=-277.40 gross=270
+2026-11-28 16:19:28,025 [WARNING] order delete failed with reason: Could not find order id to delete
+2026-11-28 16:19:29,193 [INFO] [BlindGraphKalmanBot] t=62s/480s pnl=-217.55 gross=241
+2026-11-28 16:19:36,932 [INFO] [BlindGraphKalmanBot] t=70s/480s pnl=-240.75 gross=277
+2026-11-28 16:19:44,792 [INFO] [BlindGraphKalmanBot] t=77s/480s pnl=-465.55 gross=333
+2026-11-28 16:19:52,553 [INFO] [BlindGraphKalmanBot] t=85s/480s pnl=-475.45 gross=221
+2026-11-28 16:20:00,317 [INFO] [BlindGraphKalmanBot] t=93s/480s pnl=-456.85 gross=351
+2026-11-28 16:20:08,061 [INFO] [BlindGraphKalmanBot] t=101s/480s pnl=-454.75 gross=231
+2026-11-28 16:20:15,773 [INFO] [BlindGraphKalmanBot] t=108s/480s pnl=-441.00 gross=236
+2026-11-28 16:20:23,547 [INFO] [BlindGraphKalmanBot] t=116s/480s pnl=-435.65 gross=261
+2026-11-28 16:20:31,274 [INFO] [BlindGraphKalmanBot] t=124s/480s pnl=-436.75 gross=271
+2026-11-28 16:20:39,037 [INFO] [BlindGraphKalmanBot] t=132s/480s pnl=-453.25 gross=281
+2026-11-28 16:20:46,765 [INFO] [BlindGraphKalmanBot] t=139s/480s pnl=-447.65 gross=329
+2026-11-28 16:20:54,513 [INFO] [BlindGraphKalmanBot] t=147s/480s pnl=-474.25 gross=307
+2026-11-28 16:21:02,245 [INFO] [BlindGraphKalmanBot] t=155s/480s pnl=-476.35 gross=307
+2026-11-28 16:21:10,016 [INFO] [BlindGraphKalmanBot] t=163s/480s pnl=-482.25 gross=253
+2026-11-28 16:21:17,795 [INFO] [BlindGraphKalmanBot] t=170s/480s pnl=-473.45 gross=227
+2026-11-28 16:21:25,535 [INFO] [BlindGraphKalmanBot] t=178s/480s pnl=-452.25 gross=219
+2026-11-28 16:21:33,265 [INFO] [BlindGraphKalmanBot] t=186s/480s pnl=-457.25 gross=305
+2026-11-28 16:21:41,050 [INFO] [BlindGraphKalmanBot] t=194s/480s pnl=-459.00 gross=325
+2026-11-28 16:21:48,791 [INFO] [BlindGraphKalmanBot] t=201s/480s pnl=-466.50 gross=320
+2026-11-28 16:21:56,504 [INFO] [BlindGraphKalmanBot] t=209s/480s pnl=-467.45 gross=309
+2026-11-28 16:22:04,204 [INFO] [BlindGraphKalmanBot] t=217s/480s pnl=-466.30 gross=304
+2026-11-28 16:22:11,934 [INFO] [BlindGraphKalmanBot] t=225s/480s pnl=-486.70 gross=304
+2026-11-28 16:22:19,649 [INFO] [BlindGraphKalmanBot] t=232s/480s pnl=-477.40 gross=304
+2026-11-28 16:22:27,308 [INFO] [BlindGraphKalmanBot] t=240s/480s pnl=-485.35 gross=259
+2026-11-28 16:22:35,179 [INFO] [BlindGraphKalmanBot] t=248s/480s pnl=-455.30 gross=304
+2026-11-28 16:22:42,888 [INFO] [BlindGraphKalmanBot] t=256s/480s pnl=-425.10 gross=304
+2026-11-28 16:22:50,584 [INFO] [BlindGraphKalmanBot] t=263s/480s pnl=-445.90 gross=304
+2026-11-28 16:22:58,289 [INFO] [BlindGraphKalmanBot] t=271s/480s pnl=-436.30 gross=304
+2026-11-28 16:23:05,981 [INFO] [BlindGraphKalmanBot] t=279s/480s pnl=-436.70 gross=304
+2026-11-28 16:23:13,711 [INFO] [BlindGraphKalmanBot] t=286s/480s pnl=-466.30 gross=304
+2026-11-28 16:23:21,398 [INFO] [BlindGraphKalmanBot] t=294s/480s pnl=-455.90 gross=300
+2026-11-28 16:23:29,152 [INFO] [BlindGraphKalmanBot] t=302s/480s pnl=-264.50 gross=300
+2026-11-28 16:23:36,844 [INFO] [BlindGraphKalmanBot] t=310s/480s pnl=-244.50 gross=300
+2026-11-28 16:23:44,541 [INFO] [BlindGraphKalmanBot] t=317s/480s pnl=-224.50 gross=300
+2026-11-28 16:23:52,218 [INFO] [BlindGraphKalmanBot] t=325s/480s pnl=-222.75 gross=305
+2026-11-28 16:23:59,879 [INFO] [BlindGraphKalmanBot] t=333s/480s pnl=-222.75 gross=305
+2026-11-28 16:24:07,623 [INFO] [BlindGraphKalmanBot] t=340s/480s pnl=-223.75 gross=305
+2026-11-28 16:24:15,348 [INFO] [BlindGraphKalmanBot] t=348s/480s pnl=-223.25 gross=305
+2026-11-28 16:24:23,049 [INFO] [BlindGraphKalmanBot] t=356s/480s pnl=-237.75 gross=305
+2026-11-28 16:24:30,818 [INFO] [BlindGraphKalmanBot] t=364s/480s pnl=-243.25 gross=305
+2026-11-28 16:24:38,479 [INFO] [BlindGraphKalmanBot] t=371s/480s pnl=-223.25 gross=305
+2026-11-28 16:24:46,165 [INFO] [BlindGraphKalmanBot] t=379s/480s pnl=-203.25 gross=305
+2026-11-28 16:24:53,858 [INFO] [BlindGraphKalmanBot] t=387s/480s pnl=-204.00 gross=310
+2026-11-28 16:25:01,604 [INFO] [BlindGraphKalmanBot] t=394s/480s pnl=-177.00 gross=265
+2026-11-28 16:25:09,372 [INFO] [BlindGraphKalmanBot] t=402s/480s pnl=-185.75 gross=275
+2026-11-28 16:25:17,067 [INFO] [BlindGraphKalmanBot] t=410s/480s pnl=-186.25 gross=275
+2026-11-28 16:25:24,759 [INFO] [BlindGraphKalmanBot] t=417s/480s pnl=-176.15 gross=263
+2026-11-28 16:25:32,528 [INFO] [BlindGraphKalmanBot] t=425s/480s pnl=-169.60 gross=238
+2026-11-28 16:25:40,213 [INFO] [BlindGraphKalmanBot] t=433s/480s pnl=-179.10 gross=212
+2026-11-28 16:25:47,901 [INFO] [BlindGraphKalmanBot] t=441s/480s pnl=-176.15 gross=252
+2026-11-28 16:25:55,691 [INFO] [BlindGraphKalmanBot] t=448s/480s pnl=-190.50 gross=316
+2026-11-28 16:26:03,441 [INFO] [BlindGraphKalmanBot] t=456s/480s pnl=-178.40 gross=286
+2026-11-28 16:26:11,093 [INFO] [BlindGraphKalmanBot] t=464s/480s pnl=-186.40 gross=246
+2026-11-28 16:26:18,762 [INFO] [BlindGraphKalmanBot] t=471s/480s pnl=-184.15 gross=209
+2026-11-28 16:26:26,474 [INFO] [BlindGraphKalmanBot] t=479s/480s pnl=-184.35 gross=245
+2026-11-28 16:26:28,074 [INFO] All positions flattened to 0.
+2026-11-28 16:26:28,089 [WARNING] Disconnected from 2026-hackatum.optibook.net:7001 due to incomplete read - connection was likely closed
+2026-11-28 16:26:28,090 [INFO] Disconnected from 2026-hackatum.optibook.net:7001
+2026-11-28 16:26:28,094 [WARNING] Client disconnected from 2026-hackatum.optibook.net:8001
+2026-11-28 16:26:28,355 [INFO] Background thread exited
+2026-11-28 16:26:28,432 [INFO] === ROUND END: BlindGraphKalmanBot | PnL=-191.10 | Sharpe=-0.42 | MaxDD=-535.50 | Calmar=-0.36 ===
+2026-11-28 16:26:30,457 [INFO] Connecting to Optibook Exchange (env/default config)
+2026-11-28 16:26:30,458 [INFO] Background thread started
+2026-11-28 16:26:30,469 [INFO] Connected to 2026-hackatum.optibook.net:7001
+2026-11-28 16:26:30,469 [INFO] Connected to 2026-hackatum.optibook.net:8001
+2026-11-28 16:26:30,474 [INFO] InfoClient subscribed to 2026-hackatum.optibook.net:7001
+2026-11-28 16:26:30,730 [INFO] === ROUND START: strat_top4_micro_obi:StudentBookMicroPennyBot (8.0 min, mock=False) ===
+2026-11-28 16:26:38,374 [INFO] [StudentBookMicroPennyBot] t=8s/480s pnl=-9.00 gross=180
+2026-11-28 16:26:46,054 [INFO] [StudentBookMicroPennyBot] t=15s/480s pnl=-15.60 gross=152
+2026-11-28 16:26:53,770 [INFO] [StudentBookMicroPennyBot] t=23s/480s pnl=-4.20 gross=112
+2026-11-28 16:27:01,479 [INFO] [StudentBookMicroPennyBot] t=31s/480s pnl=+2.50 gross=38
+2026-11-28 16:27:09,299 [INFO] [StudentBookMicroPennyBot] t=39s/480s pnl=+11.35 gross=245
+2026-11-28 16:27:17,051 [INFO] [StudentBookMicroPennyBot] t=46s/480s pnl=+9.85 gross=305
+2026-11-28 16:27:24,811 [INFO] [StudentBookMicroPennyBot] t=54s/480s pnl=+7.85 gross=285
+2026-11-28 16:27:32,516 [INFO] [StudentBookMicroPennyBot] t=62s/480s pnl=+38.40 gross=274
+2026-11-28 16:27:40,270 [INFO] [StudentBookMicroPennyBot] t=70s/480s pnl=-144.40 gross=286
+2026-11-28 16:27:47,984 [INFO] [StudentBookMicroPennyBot] t=77s/480s pnl=-161.70 gross=250
+2026-11-28 16:27:55,713 [INFO] [StudentBookMicroPennyBot] t=85s/480s pnl=-148.80 gross=260
+2026-11-28 16:28:03,417 [INFO] [StudentBookMicroPennyBot] t=93s/480s pnl=-140.85 gross=289
+2026-11-28 16:28:11,191 [INFO] [StudentBookMicroPennyBot] t=100s/480s pnl=-132.50 gross=280
+2026-11-28 16:28:18,915 [INFO] [StudentBookMicroPennyBot] t=108s/480s pnl=-94.10 gross=288
+2026-11-28 16:28:26,636 [INFO] [StudentBookMicroPennyBot] t=116s/480s pnl=-94.70 gross=300
+2026-11-28 16:28:34,335 [INFO] [StudentBookMicroPennyBot] t=124s/480s pnl=-113.25 gross=271
+2026-11-28 16:28:42,006 [INFO] [StudentBookMicroPennyBot] t=131s/480s pnl=-132.80 gross=308
+2026-11-28 16:28:49,731 [INFO] [StudentBookMicroPennyBot] t=139s/480s pnl=-120.80 gross=254
+2026-11-28 16:28:56,653 [WARNING] Client disconnected from 2026-hackatum.optibook.net:8001
+2026-11-28 16:28:56,653 [WARNING] Disconnected from 2026-hackatum.optibook.net:7001 due to incomplete read - connection was likely closed
+2026-11-28 16:28:56,694 [WARNING] Exchange disconnected mid-round for strat_top4_micro_obi:StudentBookMicroPennyBot!
+2026-11-28 16:28:57,565 [INFO] Background thread exited
+2026-11-28 16:28:57,621 [INFO] === ROUND END: StudentBookMicroPennyBot | PnL=-121.00 | Sharpe=-0.33 | MaxDD=-344.40 | Calmar=-0.35 ===
+2026-11-28 16:28:59,652 [INFO] Connecting to Optibook Exchange (env/default config)
+2026-11-28 16:28:59,653 [INFO] Background thread started
+2026-11-28 16:28:59,662 [ERROR] Error in synchronous wrapper event loop
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/optibook/synchronous_wrapper.py", line 109, in _run
+    await asyncio.gather(*[cl.connect() for cl in self._clients])
+  File "/usr/local/lib/python3.13/site-packages/optibook/exchange_client.py", line 85, in connect
+    await super(InfoClient, self).connect()
+  File "/usr/local/lib/python3.13/site-packages/optibook/base_client.py", line 260, in connect
+    self._reader, self._writer = await asyncio.open_connection(self._host, self._port)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1172, in create_connection
+    raise exceptions[0]
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1147, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1046, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 643, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 683, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('3.69.92.141', 7001)
+2026-11-28 16:28:59,664 [INFO] Connected to 2026-hackatum.optibook.net:8001

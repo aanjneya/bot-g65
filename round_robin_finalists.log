@@ -1,0 +1,242 @@
+nohup: ignoring input
+2026-11-28 15:50:43,858 [INFO] Connecting to Optibook Exchange (env/default config)
+2026-11-28 15:50:43,859 [INFO] Background thread started
+2026-11-28 15:50:43,887 [INFO] Connected to 2026-hackatum.optibook.net:7001
+2026-11-28 15:50:43,887 [INFO] Connected to 2026-hackatum.optibook.net:8001
+2026-11-28 15:50:43,892 [INFO] InfoClient subscribed to 2026-hackatum.optibook.net:7001
+2026-11-28 15:50:44,130 [INFO] === ROUND START: strat_top7_allweather:ApexAllWeatherBot (8.0 min, mock=False) ===
+2026-11-28 15:50:51,761 [INFO] [ApexAllWeatherBot] t=8s/480s pnl=+2.80 gross=70
+2026-11-28 15:50:59,441 [INFO] [ApexAllWeatherBot] t=15s/480s pnl=+4.60 gross=80
+2026-11-28 15:51:07,156 [INFO] [ApexAllWeatherBot] t=23s/480s pnl=+4.70 gross=92
+2026-11-28 15:51:14,908 [INFO] [ApexAllWeatherBot] t=31s/480s pnl=-44.05 gross=249
+2026-11-28 15:51:22,630 [INFO] [ApexAllWeatherBot] t=39s/480s pnl=-38.20 gross=246
+2026-11-28 15:51:30,329 [INFO] [ApexAllWeatherBot] t=46s/480s pnl=-43.95 gross=269
+2026-11-28 15:51:38,019 [INFO] [ApexAllWeatherBot] t=54s/480s pnl=-35.55 gross=269
+2026-11-28 15:51:45,711 [INFO] [ApexAllWeatherBot] t=62s/480s pnl=-58.60 gross=258
+2026-11-28 15:51:53,373 [INFO] [ApexAllWeatherBot] t=69s/480s pnl=-65.35 gross=264
+2026-11-28 15:52:01,112 [INFO] [ApexAllWeatherBot] t=77s/480s pnl=-59.05 gross=273
+2026-11-28 15:52:08,848 [INFO] [ApexAllWeatherBot] t=85s/480s pnl=-57.95 gross=221
+2026-11-28 15:52:16,547 [INFO] [ApexAllWeatherBot] t=92s/480s pnl=-61.70 gross=154
+2026-11-28 15:52:24,268 [INFO] [ApexAllWeatherBot] t=100s/480s pnl=-329.10 gross=190
+2026-11-28 15:52:31,941 [INFO] [ApexAllWeatherBot] t=108s/480s pnl=-330.30 gross=180
+2026-11-28 15:52:39,650 [INFO] [ApexAllWeatherBot] t=116s/480s pnl=-323.90 gross=182
+2026-11-28 15:52:47,352 [INFO] [ApexAllWeatherBot] t=123s/480s pnl=-302.80 gross=254
+2026-11-28 15:52:55,032 [INFO] [ApexAllWeatherBot] t=131s/480s pnl=-321.55 gross=245
+2026-11-28 15:53:02,715 [INFO] [ApexAllWeatherBot] t=139s/480s pnl=-313.95 gross=241
+2026-11-28 15:53:10,446 [INFO] [ApexAllWeatherBot] t=146s/480s pnl=-341.25 gross=245
+2026-11-28 15:53:13,035 [WARNING] order delete failed with reason: Could not find order id to delete
+2026-11-28 15:53:18,228 [INFO] [ApexAllWeatherBot] t=154s/480s pnl=-360.75 gross=213
+2026-11-28 15:53:25,936 [INFO] [ApexAllWeatherBot] t=162s/480s pnl=-344.80 gross=308
+2026-11-28 15:53:33,629 [INFO] [ApexAllWeatherBot] t=169s/480s pnl=-301.65 gross=261
+2026-11-28 15:53:41,294 [INFO] [ApexAllWeatherBot] t=177s/480s pnl=-307.55 gross=279
+2026-11-28 15:53:48,955 [INFO] [ApexAllWeatherBot] t=185s/480s pnl=-297.70 gross=292
+2026-11-28 15:53:56,658 [INFO] [ApexAllWeatherBot] t=193s/480s pnl=-315.70 gross=292
+2026-11-28 15:54:04,328 [INFO] [ApexAllWeatherBot] t=200s/480s pnl=-309.30 gross=262
+2026-11-28 15:54:12,009 [INFO] [ApexAllWeatherBot] t=208s/480s pnl=-310.65 gross=287
+2026-11-28 15:54:19,697 [INFO] [ApexAllWeatherBot] t=216s/480s pnl=-349.90 gross=310
+2026-11-28 15:54:27,429 [INFO] [ApexAllWeatherBot] t=223s/480s pnl=-257.90 gross=292
+2026-11-28 15:54:35,132 [INFO] [ApexAllWeatherBot] t=231s/480s pnl=-243.70 gross=301
+2026-11-28 15:54:42,842 [INFO] [ApexAllWeatherBot] t=239s/480s pnl=-248.90 gross=288
+2026-11-28 15:54:50,629 [INFO] [ApexAllWeatherBot] t=246s/480s pnl=-221.85 gross=319
+2026-11-28 15:54:58,341 [INFO] [ApexAllWeatherBot] t=254s/480s pnl=-231.75 gross=317
+2026-11-28 15:55:06,074 [INFO] [ApexAllWeatherBot] t=262s/480s pnl=-204.65 gross=315
+2026-11-28 15:55:13,724 [INFO] [ApexAllWeatherBot] t=270s/480s pnl=-204.95 gross=279
+2026-11-28 15:55:21,401 [INFO] [ApexAllWeatherBot] t=277s/480s pnl=-214.80 gross=282
+2026-11-28 15:55:29,075 [INFO] [ApexAllWeatherBot] t=285s/480s pnl=-231.15 gross=275
+2026-11-28 15:55:36,787 [INFO] [ApexAllWeatherBot] t=293s/480s pnl=-233.70 gross=284
+2026-11-28 15:55:44,427 [INFO] [ApexAllWeatherBot] t=300s/480s pnl=-243.10 gross=292
+2026-11-28 15:55:52,198 [INFO] [ApexAllWeatherBot] t=308s/480s pnl=-248.35 gross=241
+2026-11-28 15:55:59,922 [INFO] [ApexAllWeatherBot] t=316s/480s pnl=-237.75 gross=311
+2026-11-28 15:56:07,626 [INFO] [ApexAllWeatherBot] t=323s/480s pnl=-227.75 gross=311
+2026-11-28 15:56:15,395 [INFO] [ApexAllWeatherBot] t=331s/480s pnl=-231.75 gross=311
+2026-11-28 15:56:23,139 [INFO] [ApexAllWeatherBot] t=339s/480s pnl=-230.25 gross=301
+2026-11-28 15:56:30,873 [INFO] [ApexAllWeatherBot] t=347s/480s pnl=-233.95 gross=275
+2026-11-28 15:56:38,562 [INFO] [ApexAllWeatherBot] t=354s/480s pnl=-218.30 gross=301
+2026-11-28 15:56:46,221 [INFO] [ApexAllWeatherBot] t=362s/480s pnl=-209.35 gross=311
+2026-11-28 15:56:53,905 [INFO] [ApexAllWeatherBot] t=370s/480s pnl=-200.85 gross=319
+2026-11-28 15:57:01,646 [INFO] [ApexAllWeatherBot] t=378s/480s pnl=-182.90 gross=295
+2026-11-28 15:57:09,335 [INFO] [ApexAllWeatherBot] t=385s/480s pnl=-177.40 gross=230
+2026-11-28 15:57:17,055 [INFO] [ApexAllWeatherBot] t=393s/480s pnl=-177.45 gross=247
+2026-11-28 15:57:24,745 [INFO] [ApexAllWeatherBot] t=401s/480s pnl=-172.30 gross=218
+2026-11-28 15:57:32,478 [INFO] [ApexAllWeatherBot] t=408s/480s pnl=-162.20 gross=239
+2026-11-28 15:57:40,237 [INFO] [ApexAllWeatherBot] t=416s/480s pnl=-163.45 gross=214
+2026-11-28 15:57:47,948 [INFO] [ApexAllWeatherBot] t=424s/480s pnl=-167.95 gross=122
+2026-11-28 15:57:55,663 [INFO] [ApexAllWeatherBot] t=432s/480s pnl=-209.30 gross=249
+2026-11-28 15:58:03,390 [INFO] [ApexAllWeatherBot] t=439s/480s pnl=-203.50 gross=344
+2026-11-28 15:58:11,087 [INFO] [ApexAllWeatherBot] t=447s/480s pnl=-212.85 gross=255
+2026-11-28 15:58:18,852 [INFO] [ApexAllWeatherBot] t=455s/480s pnl=-196.90 gross=254
+2026-11-28 15:58:26,543 [INFO] [ApexAllWeatherBot] t=462s/480s pnl=-210.05 gross=195
+2026-11-28 15:58:34,252 [INFO] [ApexAllWeatherBot] t=470s/480s pnl=-218.75 gross=311
+2026-11-28 15:58:41,900 [INFO] [ApexAllWeatherBot] t=478s/480s pnl=-214.65 gross=267
+2026-11-28 15:58:44,996 [INFO] All positions flattened to 0.
+2026-11-28 15:58:45,011 [WARNING] Disconnected from 2026-hackatum.optibook.net:7001 due to incomplete read - connection was likely closed
+2026-11-28 15:58:45,011 [INFO] Disconnected from 2026-hackatum.optibook.net:7001
+2026-11-28 15:58:45,015 [WARNING] Client disconnected from 2026-hackatum.optibook.net:8001
+2026-11-28 15:58:45,192 [INFO] Background thread exited
+2026-11-28 15:58:45,251 [INFO] === ROUND END: ApexAllWeatherBot | PnL=-236.80 | Sharpe=-0.69 | MaxDD=-397.35 | Calmar=-0.60 ===
+2026-11-28 15:58:47,282 [INFO] Connecting to Optibook Exchange (env/default config)
+2026-11-28 15:58:47,282 [INFO] Background thread started
+2026-11-28 15:58:47,294 [INFO] Connected to 2026-hackatum.optibook.net:8001
+2026-11-28 15:58:47,295 [INFO] Connected to 2026-hackatum.optibook.net:7001
+2026-11-28 15:58:47,301 [INFO] InfoClient subscribed to 2026-hackatum.optibook.net:7001
+2026-11-28 15:58:47,555 [INFO] === ROUND START: strat_top3_pair_glft:BlockPairGLFTBot (8.0 min, mock=False) ===
+2026-11-28 15:58:55,282 [INFO] [BlockPairGLFTBot] t=8s/480s pnl=+2.85 gross=131
+2026-11-28 15:59:02,924 [INFO] [BlockPairGLFTBot] t=15s/480s pnl=+4.25 gross=105
+2026-11-28 15:59:10,640 [INFO] [BlockPairGLFTBot] t=23s/480s pnl=+6.10 gross=126
+2026-11-28 15:59:18,309 [INFO] [BlockPairGLFTBot] t=31s/480s pnl=+0.90 gross=105
+2026-11-28 15:59:25,996 [INFO] [BlockPairGLFTBot] t=38s/480s pnl=+7.55 gross=169
+2026-11-28 15:59:33,714 [INFO] [BlockPairGLFTBot] t=46s/480s pnl=+10.50 gross=138
+2026-11-28 15:59:41,392 [INFO] [BlockPairGLFTBot] t=54s/480s pnl=+2.30 gross=220
+2026-11-28 15:59:49,058 [INFO] [BlockPairGLFTBot] t=62s/480s pnl=+8.05 gross=225
+2026-11-28 15:59:56,746 [INFO] [BlockPairGLFTBot] t=69s/480s pnl=+13.30 gross=246
+2026-11-28 16:00:04,408 [INFO] [BlockPairGLFTBot] t=77s/480s pnl=+13.10 gross=202
+2026-11-28 16:00:12,114 [INFO] [BlockPairGLFTBot] t=85s/480s pnl=+9.20 gross=182
+2026-11-28 16:00:19,779 [INFO] [BlockPairGLFTBot] t=92s/480s pnl=+14.30 gross=324
+2026-11-28 16:00:27,441 [INFO] [BlockPairGLFTBot] t=100s/480s pnl=+14.60 gross=270
+2026-11-28 16:00:35,125 [INFO] [BlockPairGLFTBot] t=108s/480s pnl=+31.10 gross=244
+2026-11-28 16:00:42,750 [INFO] [BlockPairGLFTBot] t=115s/480s pnl=+31.25 gross=241
+2026-11-28 16:00:50,413 [INFO] [BlockPairGLFTBot] t=123s/480s pnl=+39.65 gross=277
+2026-11-28 16:00:58,072 [INFO] [BlockPairGLFTBot] t=131s/480s pnl=+43.50 gross=310
+2026-11-28 16:01:05,703 [INFO] [BlockPairGLFTBot] t=138s/480s pnl=+31.40 gross=292
+2026-11-28 16:01:13,358 [INFO] [BlockPairGLFTBot] t=146s/480s pnl=+18.80 gross=242
+2026-11-28 16:01:21,014 [INFO] [BlockPairGLFTBot] t=153s/480s pnl=+25.95 gross=229
+2026-11-28 16:01:28,684 [INFO] [BlockPairGLFTBot] t=161s/480s pnl=+42.60 gross=224
+2026-11-28 16:01:36,347 [INFO] [BlockPairGLFTBot] t=169s/480s pnl=+22.85 gross=166
+2026-11-28 16:01:44,076 [INFO] [BlockPairGLFTBot] t=177s/480s pnl=+31.90 gross=174
+2026-11-28 16:01:51,786 [INFO] [BlockPairGLFTBot] t=184s/480s pnl=+32.60 gross=268
+2026-11-28 16:01:59,444 [INFO] [BlockPairGLFTBot] t=192s/480s pnl=+50.35 gross=221
+2026-11-28 16:02:07,111 [INFO] [BlockPairGLFTBot] t=200s/480s pnl=+50.15 gross=219
+2026-11-28 16:02:14,762 [INFO] [BlockPairGLFTBot] t=207s/480s pnl=+47.75 gross=177
+2026-11-28 16:02:22,480 [INFO] [BlockPairGLFTBot] t=215s/480s pnl=+51.85 gross=195
+2026-11-28 16:02:30,220 [INFO] [BlockPairGLFTBot] t=223s/480s pnl=+51.25 gross=96
+2026-11-28 16:02:37,890 [INFO] [BlockPairGLFTBot] t=230s/480s pnl=+57.65 gross=131
+2026-11-28 16:02:45,548 [INFO] [BlockPairGLFTBot] t=238s/480s pnl=+71.90 gross=168
+2026-11-28 16:02:53,274 [INFO] [BlockPairGLFTBot] t=246s/480s pnl=+72.80 gross=154
+2026-11-28 16:03:00,921 [INFO] [BlockPairGLFTBot] t=253s/480s pnl=+73.05 gross=53
+2026-11-28 16:03:08,593 [INFO] [BlockPairGLFTBot] t=261s/480s pnl=+74.50 gross=74
+2026-11-28 16:03:16,288 [INFO] [BlockPairGLFTBot] t=269s/480s pnl=+79.40 gross=152
+2026-11-28 16:03:23,956 [INFO] [BlockPairGLFTBot] t=276s/480s pnl=+85.75 gross=199
+2026-11-28 16:03:31,607 [INFO] [BlockPairGLFTBot] t=284s/480s pnl=+94.35 gross=145
+2026-11-28 16:03:39,273 [INFO] [BlockPairGLFTBot] t=292s/480s pnl=+100.40 gross=126
+2026-11-28 16:03:46,938 [INFO] [BlockPairGLFTBot] t=299s/480s pnl=+103.85 gross=131
+2026-11-28 16:03:54,635 [INFO] [BlockPairGLFTBot] t=307s/480s pnl=+113.40 gross=164
+2026-11-28 16:04:02,317 [INFO] [BlockPairGLFTBot] t=315s/480s pnl=+124.15 gross=211
+2026-11-28 16:04:10,013 [INFO] [BlockPairGLFTBot] t=322s/480s pnl=+143.00 gross=220
+2026-11-28 16:04:17,651 [INFO] [BlockPairGLFTBot] t=330s/480s pnl=+150.80 gross=158
+2026-11-28 16:04:25,351 [INFO] [BlockPairGLFTBot] t=338s/480s pnl=+143.90 gross=98
+2026-11-28 16:04:33,052 [INFO] [BlockPairGLFTBot] t=345s/480s pnl=+157.30 gross=180
+2026-11-28 16:04:35,017 [WARNING] order delete failed with reason: Could not find order id to delete
+2026-11-28 16:04:40,848 [INFO] [BlockPairGLFTBot] t=353s/480s pnl=+166.10 gross=168
+2026-11-28 16:04:48,543 [INFO] [BlockPairGLFTBot] t=361s/480s pnl=+155.45 gross=93
+2026-11-28 16:04:56,282 [INFO] [BlockPairGLFTBot] t=369s/480s pnl=+170.50 gross=90
+2026-11-28 16:05:03,940 [INFO] [BlockPairGLFTBot] t=376s/480s pnl=+164.70 gross=92
+2026-11-28 16:05:11,605 [INFO] [BlockPairGLFTBot] t=384s/480s pnl=+147.10 gross=118
+2026-11-28 16:05:19,262 [INFO] [BlockPairGLFTBot] t=392s/480s pnl=+152.90 gross=48
+2026-11-28 16:05:26,909 [INFO] [BlockPairGLFTBot] t=399s/480s pnl=+152.65 gross=57
+2026-11-28 16:05:34,547 [INFO] [BlockPairGLFTBot] t=407s/480s pnl=+157.20 gross=84
+2026-11-28 16:05:42,275 [INFO] [BlockPairGLFTBot] t=415s/480s pnl=+161.45 gross=131
+2026-11-28 16:05:49,959 [INFO] [BlockPairGLFTBot] t=422s/480s pnl=+164.75 gross=103
+2026-11-28 16:05:57,659 [INFO] [BlockPairGLFTBot] t=430s/480s pnl=+157.15 gross=61
+2026-11-28 16:06:05,378 [INFO] [BlockPairGLFTBot] t=438s/480s pnl=+164.30 gross=66
+2026-11-28 16:06:13,087 [INFO] [BlockPairGLFTBot] t=446s/480s pnl=+172.45 gross=127
+2026-11-28 16:06:20,787 [INFO] [BlockPairGLFTBot] t=453s/480s pnl=+178.85 gross=107
+2026-11-28 16:06:28,491 [INFO] [BlockPairGLFTBot] t=461s/480s pnl=+184.35 gross=179
+2026-11-28 16:06:31,042 [WARNING] order delete failed with reason: Could not find order id to delete
+2026-11-28 16:06:36,192 [INFO] [BlockPairGLFTBot] t=469s/480s pnl=+193.15 gross=101
+2026-11-28 16:06:43,849 [INFO] [BlockPairGLFTBot] t=476s/480s pnl=+196.75 gross=117
+2026-11-28 16:06:48,327 [INFO] All positions flattened to 0.
+2026-11-28 16:06:48,341 [WARNING] Disconnected from 2026-hackatum.optibook.net:7001 due to incomplete read - connection was likely closed
+2026-11-28 16:06:48,341 [INFO] Disconnected from 2026-hackatum.optibook.net:7001
+2026-11-28 16:06:48,345 [WARNING] Client disconnected from 2026-hackatum.optibook.net:8001
+2026-11-28 16:06:48,634 [INFO] Background thread exited
+2026-11-28 16:06:48,682 [INFO] === ROUND END: BlockPairGLFTBot | PnL=+195.70 | Sharpe=2.30 | MaxDD=-27.90 | Calmar=7.01 ===
+2026-11-28 16:06:50,716 [INFO] Connecting to Optibook Exchange (env/default config)
+2026-11-28 16:06:50,716 [INFO] Background thread started
+2026-11-28 16:06:50,742 [INFO] Connected to 2026-hackatum.optibook.net:7001
+2026-11-28 16:06:50,742 [INFO] Connected to 2026-hackatum.optibook.net:8001
+2026-11-28 16:06:50,747 [INFO] InfoClient subscribed to 2026-hackatum.optibook.net:7001
+2026-11-28 16:06:50,987 [INFO] === ROUND START: strat_top1_blind_kalman:BlindGraphKalmanBot (8.0 min, mock=False) ===
+2026-11-28 16:06:58,614 [INFO] [BlindGraphKalmanBot] t=8s/480s pnl=+1.35 gross=17
+2026-11-28 16:07:06,355 [INFO] [BlindGraphKalmanBot] t=15s/480s pnl=+4.50 gross=98
+2026-11-28 16:07:14,070 [INFO] [BlindGraphKalmanBot] t=23s/480s pnl=+6.30 gross=74
+2026-11-28 16:07:21,764 [INFO] [BlindGraphKalmanBot] t=31s/480s pnl=-2.60 gross=296
+2026-11-28 16:07:29,516 [INFO] [BlindGraphKalmanBot] t=39s/480s pnl=+9.40 gross=176
+2026-11-28 16:07:37,259 [INFO] [BlindGraphKalmanBot] t=46s/480s pnl=+4.00 gross=128
+2026-11-28 16:07:44,946 [INFO] [BlindGraphKalmanBot] t=54s/480s pnl=+4.40 gross=256
+2026-11-28 16:07:52,626 [INFO] [BlindGraphKalmanBot] t=62s/480s pnl=+4.60 gross=260
+2026-11-28 16:08:00,352 [INFO] [BlindGraphKalmanBot] t=69s/480s pnl=+5.80 gross=282
+2026-11-28 16:08:08,068 [INFO] [BlindGraphKalmanBot] t=77s/480s pnl=-1.05 gross=295
+2026-11-28 16:08:15,724 [INFO] [BlindGraphKalmanBot] t=85s/480s pnl=+8.50 gross=296
+2026-11-28 16:08:23,394 [INFO] [BlindGraphKalmanBot] t=92s/480s pnl=+19.10 gross=292
+2026-11-28 16:08:31,091 [INFO] [BlindGraphKalmanBot] t=100s/480s pnl=+3.80 gross=198
+2026-11-28 16:08:38,819 [INFO] [BlindGraphKalmanBot] t=108s/480s pnl=+10.30 gross=268
+2026-11-28 16:08:46,487 [INFO] [BlindGraphKalmanBot] t=115s/480s pnl=+20.30 gross=268
+2026-11-28 16:08:54,180 [INFO] [BlindGraphKalmanBot] t=123s/480s pnl=+27.95 gross=193
+2026-11-28 16:09:01,835 [INFO] [BlindGraphKalmanBot] t=131s/480s pnl=+36.95 gross=219
+2026-11-28 16:09:09,524 [INFO] [BlindGraphKalmanBot] t=139s/480s pnl=+48.10 gross=198
+2026-11-28 16:09:17,289 [INFO] [BlindGraphKalmanBot] t=146s/480s pnl=+39.35 gross=219
+2026-11-28 16:09:24,973 [INFO] [BlindGraphKalmanBot] t=154s/480s pnl=+37.70 gross=208
+2026-11-28 16:09:32,773 [INFO] [BlindGraphKalmanBot] t=162s/480s pnl=+46.70 gross=216
+2026-11-28 16:09:40,471 [INFO] [BlindGraphKalmanBot] t=169s/480s pnl=+56.15 gross=199
+2026-11-28 16:09:48,162 [INFO] [BlindGraphKalmanBot] t=177s/480s pnl=+58.20 gross=176
+2026-11-28 16:09:55,817 [INFO] [BlindGraphKalmanBot] t=185s/480s pnl=+53.15 gross=269
+2026-11-28 16:10:03,554 [INFO] [BlindGraphKalmanBot] t=193s/480s pnl=+53.05 gross=243
+2026-11-28 16:10:11,263 [INFO] [BlindGraphKalmanBot] t=200s/480s pnl=+65.90 gross=300
+2026-11-28 16:10:18,975 [INFO] [BlindGraphKalmanBot] t=208s/480s pnl=+74.80 gross=212
+2026-11-28 16:10:26,694 [INFO] [BlindGraphKalmanBot] t=216s/480s pnl=+68.70 gross=215
+2026-11-28 16:10:34,460 [INFO] [BlindGraphKalmanBot] t=223s/480s pnl=+132.65 gross=217
+2026-11-28 16:10:42,236 [INFO] [BlindGraphKalmanBot] t=231s/480s pnl=+198.35 gross=301
+2026-11-28 16:10:49,924 [INFO] [BlindGraphKalmanBot] t=239s/480s pnl=+199.50 gross=278
+2026-11-28 16:10:57,659 [INFO] [BlindGraphKalmanBot] t=247s/480s pnl=+189.80 gross=254
+2026-11-28 16:11:05,387 [INFO] [BlindGraphKalmanBot] t=254s/480s pnl=+191.90 gross=294
+2026-11-28 16:11:13,201 [INFO] [BlindGraphKalmanBot] t=262s/480s pnl=-66.90 gross=210
+2026-11-28 16:11:20,926 [INFO] [BlindGraphKalmanBot] t=270s/480s pnl=-54.35 gross=241
+2026-11-28 16:11:28,679 [INFO] [BlindGraphKalmanBot] t=278s/480s pnl=-56.25 gross=203
+2026-11-28 16:11:36,414 [INFO] [BlindGraphKalmanBot] t=285s/480s pnl=-72.70 gross=274
+2026-11-28 16:11:44,129 [INFO] [BlindGraphKalmanBot] t=293s/480s pnl=-41.05 gross=277
+2026-11-28 16:11:51,911 [INFO] [BlindGraphKalmanBot] t=301s/480s pnl=-68.70 gross=278
+2026-11-28 16:11:59,670 [INFO] [BlindGraphKalmanBot] t=309s/480s pnl=-88.45 gross=239
+2026-11-28 16:12:07,362 [INFO] [BlindGraphKalmanBot] t=316s/480s pnl=-88.40 gross=242
+2026-11-28 16:12:15,041 [INFO] [BlindGraphKalmanBot] t=324s/480s pnl=-77.25 gross=265
+2026-11-28 16:12:22,748 [INFO] [BlindGraphKalmanBot] t=332s/480s pnl=-75.95 gross=288
+2026-11-28 16:12:30,480 [INFO] [BlindGraphKalmanBot] t=339s/480s pnl=-89.40 gross=216
+2026-11-28 16:12:38,218 [INFO] [BlindGraphKalmanBot] t=347s/480s pnl=-96.00 gross=274
+2026-11-28 16:12:45,943 [INFO] [BlindGraphKalmanBot] t=355s/480s pnl=-113.65 gross=323
+2026-11-28 16:12:53,661 [INFO] [BlindGraphKalmanBot] t=363s/480s pnl=-112.70 gross=310
+2026-11-28 16:12:59,810 [WARNING] Client disconnected from 2026-hackatum.optibook.net:8001
+2026-11-28 16:12:59,810 [WARNING] Disconnected from 2026-hackatum.optibook.net:7001 due to incomplete read - connection was likely closed
+2026-11-28 16:12:59,835 [WARNING] Exchange disconnected mid-round for strat_top1_blind_kalman:BlindGraphKalmanBot!
+2026-11-28 16:13:00,002 [INFO] Background thread exited
+2026-11-28 16:13:00,077 [INFO] === ROUND END: BlindGraphKalmanBot | PnL=-132.50 | Sharpe=-0.36 | MaxDD=-359.75 | Calmar=-0.37 ===
+2026-11-28 16:13:02,109 [INFO] Connecting to Optibook Exchange (env/default config)
+2026-11-28 16:13:02,109 [INFO] Background thread started
+2026-11-28 16:13:02,118 [ERROR] Error in synchronous wrapper event loop
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/optibook/synchronous_wrapper.py", line 109, in _run
+    await asyncio.gather(*[cl.connect() for cl in self._clients])
+  File "/usr/local/lib/python3.13/site-packages/optibook/exchange_client.py", line 85, in connect
+    await super(InfoClient, self).connect()
+  File "/usr/local/lib/python3.13/site-packages/optibook/base_client.py", line 260, in connect
+    self._reader, self._writer = await asyncio.open_connection(self._host, self._port)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/streams.py", line 48, in open_connection
+    transport, _ = await loop.create_connection(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        lambda: protocol, host, port, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1172, in create_connection
+    raise exceptions[0]
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1147, in create_connection
+    sock = await self._connect_sock(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+        exceptions, addrinfo, laddr_infos)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/base_events.py", line 1046, in _connect_sock
+    await self.sock_connect(sock, address)
+  File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 643, in sock_connect
+    return await fut
+           ^^^^^^^^^
+  File "/usr/local/lib/python3.13/asyncio/selector_events.py", line 683, in _sock_connect_cb
+    raise OSError(err, f'Connect call failed {address}')
+ConnectionRefusedError: [Errno 111] Connect call failed ('3.69.92.141', 7001)
+2026-11-28 16:13:02,121 [INFO] Connected to 2026-hackatum.optibook.net:8001

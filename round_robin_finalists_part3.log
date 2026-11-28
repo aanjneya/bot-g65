@@ -1,0 +1,143 @@
+nohup: ignoring input
+2026-11-28 16:31:23,411 [INFO] Connecting to Optibook Exchange (env/default config)
+2026-11-28 16:31:23,412 [INFO] Background thread started
+2026-11-28 16:31:23,427 [INFO] Connected to 2026-hackatum.optibook.net:8001
+2026-11-28 16:31:23,427 [INFO] Connected to 2026-hackatum.optibook.net:7001
+2026-11-28 16:31:23,434 [INFO] InfoClient subscribed to 2026-hackatum.optibook.net:7001
+2026-11-28 16:31:23,683 [INFO] === ROUND START: strat_top4_micro_obi:StudentBookMicroPennyBot (8.0 min, mock=False) ===
+2026-11-28 16:31:31,432 [INFO] [StudentBookMicroPennyBot] t=8s/480s pnl=+5.05 gross=119
+2026-11-28 16:31:39,168 [INFO] [StudentBookMicroPennyBot] t=15s/480s pnl=+13.80 gross=132
+2026-11-28 16:31:46,920 [INFO] [StudentBookMicroPennyBot] t=23s/480s pnl=+30.05 gross=265
+2026-11-28 16:31:54,730 [INFO] [StudentBookMicroPennyBot] t=31s/480s pnl=+1.15 gross=285
+2026-11-28 16:32:02,427 [INFO] [StudentBookMicroPennyBot] t=39s/480s pnl=-4.30 gross=254
+2026-11-28 16:32:10,136 [INFO] [StudentBookMicroPennyBot] t=46s/480s pnl=+7.90 gross=227
+2026-11-28 16:32:17,860 [INFO] [StudentBookMicroPennyBot] t=54s/480s pnl=+15.90 gross=274
+2026-11-28 16:32:25,638 [INFO] [StudentBookMicroPennyBot] t=62s/480s pnl=+26.45 gross=269
+2026-11-28 16:32:33,425 [INFO] [StudentBookMicroPennyBot] t=70s/480s pnl=+29.70 gross=230
+2026-11-28 16:32:41,154 [INFO] [StudentBookMicroPennyBot] t=77s/480s pnl=+18.95 gross=215
+2026-11-28 16:32:48,796 [INFO] [StudentBookMicroPennyBot] t=85s/480s pnl=+18.95 gross=215
+2026-11-28 16:32:56,458 [INFO] [StudentBookMicroPennyBot] t=93s/480s pnl=+21.95 gross=215
+2026-11-28 16:33:04,157 [INFO] [StudentBookMicroPennyBot] t=100s/480s pnl=+33.70 gross=250
+2026-11-28 16:33:11,836 [INFO] [StudentBookMicroPennyBot] t=108s/480s pnl=+31.55 gross=267
+2026-11-28 16:33:19,653 [INFO] [StudentBookMicroPennyBot] t=116s/480s pnl=+30.70 gross=340
+2026-11-28 16:33:27,436 [INFO] [StudentBookMicroPennyBot] t=124s/480s pnl=+23.90 gross=324
+2026-11-28 16:33:35,105 [INFO] [StudentBookMicroPennyBot] t=131s/480s pnl=+23.90 gross=324
+2026-11-28 16:33:42,822 [INFO] [StudentBookMicroPennyBot] t=139s/480s pnl=+84.50 gross=346
+2026-11-28 16:33:50,526 [INFO] [StudentBookMicroPennyBot] t=147s/480s pnl=+48.90 gross=303
+2026-11-28 16:33:58,341 [INFO] [StudentBookMicroPennyBot] t=155s/480s pnl=-719.30 gross=354
+2026-11-28 16:34:06,111 [INFO] [StudentBookMicroPennyBot] t=162s/480s pnl=-607.20 gross=322
+2026-11-28 16:34:13,925 [INFO] [StudentBookMicroPennyBot] t=170s/480s pnl=-752.90 gross=328
+2026-11-28 16:34:21,688 [INFO] [StudentBookMicroPennyBot] t=178s/480s pnl=-743.60 gross=286
+2026-11-28 16:34:29,408 [INFO] [StudentBookMicroPennyBot] t=186s/480s pnl=-770.35 gross=309
+2026-11-28 16:34:37,122 [INFO] [StudentBookMicroPennyBot] t=193s/480s pnl=-755.15 gross=311
+2026-11-28 16:34:44,811 [INFO] [StudentBookMicroPennyBot] t=201s/480s pnl=-755.95 gross=293
+2026-11-28 16:34:52,544 [INFO] [StudentBookMicroPennyBot] t=209s/480s pnl=-784.90 gross=266
+2026-11-28 16:35:00,296 [INFO] [StudentBookMicroPennyBot] t=217s/480s pnl=-755.50 gross=234
+2026-11-28 16:35:07,995 [INFO] [StudentBookMicroPennyBot] t=224s/480s pnl=-752.55 gross=259
+2026-11-28 16:35:15,715 [INFO] [StudentBookMicroPennyBot] t=232s/480s pnl=-759.50 gross=334
+2026-11-28 16:35:23,413 [INFO] [StudentBookMicroPennyBot] t=240s/480s pnl=-746.10 gross=334
+2026-11-28 16:35:31,180 [INFO] [StudentBookMicroPennyBot] t=247s/480s pnl=-722.75 gross=299
+2026-11-28 16:35:38,948 [INFO] [StudentBookMicroPennyBot] t=255s/480s pnl=-718.55 gross=215
+2026-11-28 16:35:46,725 [INFO] [StudentBookMicroPennyBot] t=263s/480s pnl=-702.65 gross=303
+2026-11-28 16:35:54,520 [INFO] [StudentBookMicroPennyBot] t=271s/480s pnl=-703.25 gross=285
+2026-11-28 16:36:02,228 [INFO] [StudentBookMicroPennyBot] t=279s/480s pnl=-698.85 gross=227
+2026-11-28 16:36:09,994 [INFO] [StudentBookMicroPennyBot] t=286s/480s pnl=-693.05 gross=319
+2026-11-28 16:36:17,706 [INFO] [StudentBookMicroPennyBot] t=294s/480s pnl=-688.65 gross=281
+2026-11-28 16:36:18,021 [WARNING] order delete failed with reason: Could not find order id to delete
+2026-11-28 16:36:25,408 [INFO] [StudentBookMicroPennyBot] t=302s/480s pnl=-689.20 gross=308
+2026-11-28 16:36:33,124 [INFO] [StudentBookMicroPennyBot] t=309s/480s pnl=-698.10 gross=342
+2026-11-28 16:36:40,784 [INFO] [StudentBookMicroPennyBot] t=317s/480s pnl=-712.85 gross=247
+2026-11-28 16:36:48,483 [INFO] [StudentBookMicroPennyBot] t=325s/480s pnl=-703.90 gross=342
+2026-11-28 16:36:56,294 [INFO] [StudentBookMicroPennyBot] t=333s/480s pnl=-717.35 gross=279
+2026-11-28 16:37:04,018 [INFO] [StudentBookMicroPennyBot] t=340s/480s pnl=-684.50 gross=274
+2026-11-28 16:37:11,727 [INFO] [StudentBookMicroPennyBot] t=348s/480s pnl=-676.25 gross=247
+2026-11-28 16:37:19,541 [INFO] [StudentBookMicroPennyBot] t=356s/480s pnl=-691.80 gross=262
+2026-11-28 16:37:27,292 [INFO] [StudentBookMicroPennyBot] t=364s/480s pnl=-678.90 gross=228
+2026-11-28 16:37:35,036 [INFO] [StudentBookMicroPennyBot] t=371s/480s pnl=-672.60 gross=198
+2026-11-28 16:37:42,714 [INFO] [StudentBookMicroPennyBot] t=379s/480s pnl=-677.05 gross=183
+2026-11-28 16:37:50,391 [INFO] [StudentBookMicroPennyBot] t=387s/480s pnl=-676.10 gross=272
+2026-11-28 16:37:58,081 [INFO] [StudentBookMicroPennyBot] t=394s/480s pnl=-680.30 gross=212
+2026-11-28 16:38:05,771 [INFO] [StudentBookMicroPennyBot] t=402s/480s pnl=-662.90 gross=266
+2026-11-28 16:38:13,445 [INFO] [StudentBookMicroPennyBot] t=410s/480s pnl=-641.85 gross=213
+2026-11-28 16:38:21,161 [INFO] [StudentBookMicroPennyBot] t=417s/480s pnl=-638.30 gross=250
+2026-11-28 16:38:28,834 [INFO] [StudentBookMicroPennyBot] t=425s/480s pnl=-643.50 gross=244
+2026-11-28 16:38:36,526 [INFO] [StudentBookMicroPennyBot] t=433s/480s pnl=-637.40 gross=322
+2026-11-28 16:38:44,236 [INFO] [StudentBookMicroPennyBot] t=441s/480s pnl=-621.15 gross=327
+2026-11-28 16:38:51,951 [INFO] [StudentBookMicroPennyBot] t=448s/480s pnl=-623.00 gross=310
+2026-11-28 16:38:59,652 [INFO] [StudentBookMicroPennyBot] t=456s/480s pnl=-623.75 gross=325
+2026-11-28 16:39:07,376 [INFO] [StudentBookMicroPennyBot] t=464s/480s pnl=-627.75 gross=255
+2026-11-28 16:39:15,105 [INFO] [StudentBookMicroPennyBot] t=471s/480s pnl=-607.75 gross=255
+2026-11-28 16:39:22,823 [INFO] [StudentBookMicroPennyBot] t=479s/480s pnl=-618.25 gross=215
+2026-11-28 16:39:24,574 [INFO] All positions flattened to 0.
+2026-11-28 16:39:24,590 [WARNING] Disconnected from 2026-hackatum.optibook.net:7001 due to incomplete read - connection was likely closed
+2026-11-28 16:39:24,590 [INFO] Disconnected from 2026-hackatum.optibook.net:7001
+2026-11-28 16:39:24,594 [WARNING] Client disconnected from 2026-hackatum.optibook.net:8001
+2026-11-28 16:39:24,750 [INFO] Background thread exited
+2026-11-28 16:39:24,831 [INFO] === ROUND END: StudentBookMicroPennyBot | PnL=-628.60 | Sharpe=-0.69 | MaxDD=-948.85 | Calmar=-0.66 ===
+2026-11-28 16:39:26,859 [INFO] Connecting to Optibook Exchange (env/default config)
+2026-11-28 16:39:26,859 [INFO] Background thread started
+2026-11-28 16:39:26,869 [INFO] Connected to 2026-hackatum.optibook.net:7001
+2026-11-28 16:39:26,869 [INFO] Connected to 2026-hackatum.optibook.net:8001
+2026-11-28 16:39:26,875 [INFO] InfoClient subscribed to 2026-hackatum.optibook.net:7001
+2026-11-28 16:39:27,130 [INFO] === ROUND START: _slide12_test:U2_Tighter (8.0 min, mock=False) ===
+2026-11-28 16:39:34,727 [INFO] [U2_Tighter] t=8s/480s pnl=-12.45 gross=101
+2026-11-28 16:39:42,389 [INFO] [U2_Tighter] t=15s/480s pnl=+7.55 gross=187
+2026-11-28 16:39:50,057 [INFO] [U2_Tighter] t=23s/480s pnl=-16.50 gross=172
+2026-11-28 16:39:57,893 [INFO] [U2_Tighter] t=31s/480s pnl=-14.50 gross=182
+2026-11-28 16:40:05,605 [INFO] [U2_Tighter] t=38s/480s pnl=-1.50 gross=180
+2026-11-28 16:40:13,351 [INFO] [U2_Tighter] t=46s/480s pnl=-0.50 gross=202
+2026-11-28 16:40:20,973 [INFO] [U2_Tighter] t=54s/480s pnl=+9.10 gross=222
+2026-11-28 16:40:28,912 [INFO] [U2_Tighter] t=62s/480s pnl=+2.35 gross=239
+2026-11-28 16:40:36,856 [INFO] [U2_Tighter] t=70s/480s pnl=-8.05 gross=239
+2026-11-28 16:40:44,783 [INFO] [U2_Tighter] t=78s/480s pnl=-18.90 gross=224
+2026-11-28 16:40:52,656 [INFO] [U2_Tighter] t=86s/480s pnl=-21.20 gross=202
+2026-11-28 16:41:00,323 [INFO] [U2_Tighter] t=93s/480s pnl=-11.95 gross=213
+2026-11-28 16:41:07,950 [INFO] [U2_Tighter] t=101s/480s pnl=-20.45 gross=183
+2026-11-28 16:41:15,589 [INFO] [U2_Tighter] t=108s/480s pnl=-25.45 gross=123
+2026-11-28 16:41:23,250 [INFO] [U2_Tighter] t=116s/480s pnl=-26.45 gross=123
+2026-11-28 16:41:30,893 [INFO] [U2_Tighter] t=124s/480s pnl=-25.45 gross=123
+2026-11-28 16:41:38,516 [INFO] [U2_Tighter] t=131s/480s pnl=-35.45 gross=123
+2026-11-28 16:41:46,198 [INFO] [U2_Tighter] t=139s/480s pnl=-38.10 gross=230
+2026-11-28 16:41:53,900 [INFO] [U2_Tighter] t=147s/480s pnl=-10.60 gross=210
+2026-11-28 16:42:01,545 [INFO] [U2_Tighter] t=154s/480s pnl=-13.10 gross=280
+2026-11-28 16:42:09,420 [INFO] [U2_Tighter] t=162s/480s pnl=+11.20 gross=293
+2026-11-28 16:42:17,359 [INFO] [U2_Tighter] t=170s/480s pnl=+17.05 gross=213
+2026-11-28 16:42:25,289 [INFO] [U2_Tighter] t=178s/480s pnl=+25.25 gross=253
+2026-11-28 16:42:33,314 [INFO] [U2_Tighter] t=186s/480s pnl=+25.70 gross=250
+2026-11-28 16:42:41,263 [INFO] [U2_Tighter] t=194s/480s pnl=+40.70 gross=250
+2026-11-28 16:42:49,229 [INFO] [U2_Tighter] t=202s/480s pnl=+50.70 gross=250
+2026-11-28 16:42:56,892 [INFO] [U2_Tighter] t=210s/480s pnl=+36.10 gross=230
+2026-11-28 16:43:04,666 [INFO] [U2_Tighter] t=218s/480s pnl=+29.60 gross=230
+2026-11-28 16:43:12,337 [INFO] [U2_Tighter] t=225s/480s pnl=+29.15 gross=251
+2026-11-28 16:43:20,074 [INFO] [U2_Tighter] t=233s/480s pnl=+51.05 gross=263
+2026-11-28 16:43:27,774 [INFO] [U2_Tighter] t=241s/480s pnl=+50.60 gross=266
+2026-11-28 16:43:35,674 [INFO] [U2_Tighter] t=249s/480s pnl=-210.85 gross=265
+2026-11-28 16:43:43,385 [INFO] [U2_Tighter] t=256s/480s pnl=-199.30 gross=242
+2026-11-28 16:43:51,064 [INFO] [U2_Tighter] t=264s/480s pnl=-183.30 gross=234
+2026-11-28 16:43:58,823 [INFO] [U2_Tighter] t=272s/480s pnl=-165.85 gross=263
+2026-11-28 16:44:06,502 [INFO] [U2_Tighter] t=279s/480s pnl=-165.30 gross=258
+2026-11-28 16:44:14,300 [INFO] [U2_Tighter] t=287s/480s pnl=-144.55 gross=175
+2026-11-28 16:44:21,988 [INFO] [U2_Tighter] t=295s/480s pnl=-149.05 gross=231
+2026-11-28 16:44:29,663 [INFO] [U2_Tighter] t=303s/480s pnl=-155.05 gross=259
+2026-11-28 16:44:37,322 [INFO] [U2_Tighter] t=310s/480s pnl=-163.30 gross=244
+2026-11-28 16:44:45,018 [INFO] [U2_Tighter] t=318s/480s pnl=-154.55 gross=231
+2026-11-28 16:44:52,050 [ERROR] Forced disconnect from 2026-hackatum.optibook.net:8001: Order canceled because it would lead to a self-trade
+2026-11-28 16:44:52,050 [WARNING] Disconnected from 2026-hackatum.optibook.net:7001 due to incomplete read - connection was likely closed
+2026-11-28 16:44:52,054 [INFO] Disconnected from 2026-hackatum.optibook.net:7001
+2026-11-28 16:44:52,058 [WARNING] Client disconnected from 2026-hackatum.optibook.net:8001
+2026-11-28 16:44:52,069 [INFO] Background thread exited
+2026-11-28 16:44:52,162 [ERROR] Exchange/strategy error in _slide12_test:U2_Tighter: (remote):0: failed: remote exception: std::exception: Order canceled because it would lead to a self-trade
+stack: 7fbe76a05c00 7fbe769f5680 7fbe768959e0 7fbe76897d60
+2026-11-28 16:44:52,206 [INFO] === ROUND END: U2_Tighter | PnL=-136.15 | Sharpe=-0.57 | MaxDD=-300.70 | Calmar=-0.45 ===
+
+# Live Optibook Round-Robin Leaderboard (2026-11-28 16:44:52)
+
+Composite Score = `35% PnL + 30% Session Sharpe + 20% Calmar (PnL/|MaxDD|) + 15% MaxDD`.
+
+| Rank | Strategy | Score | PnL | PnL/min | Sharpe | Sortino | Max DD | Calmar | Peak Gross | Disc |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **1** | `strat_top4_micro_obi:StudentBookMicroPennyBot` | **50.0** | -628.60 | -78.43 | -0.69 | -0.70 | -948.85 | -0.66 | 360 | no |
+| **2** | `_slide12_test:U2_Tighter` | **0.0** | -136.15 | -25.15 | -0.57 | -0.59 | -300.70 | -0.45 | 324 | YES |
+
+## Winner: `strat_top4_micro_obi:StudentBookMicroPennyBot` (Score `50.0`, PnL `-628.60`, Sharpe `-0.69`, MaxDD `-948.85`)
+
