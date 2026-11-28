@@ -598,10 +598,23 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
         mlog = MarketLogger(log_dir)
         logger.info("Embedded CSV logger active -> %s", log_dir)
 
-    logger.info("Strategy Lab live: %s (mock=%s, session=%ss)", spec, cfg.mock_mode, int(cfg.session_duration_sec))
+    logger.info("Strategy Lab live (2ms event-driven): %s (mock=%s, session=%ss)", spec, cfg.mock_mode, int(cfg.session_duration_sec))
     ticks = 0
     t_start = time.monotonic()
     last_log_t = t_start
+    last_csv_t = t_start
+    last_step_t = 0.0
+    last_bbo_sig: Optional[Tuple[Any, ...]] = None
+
+    def _bbo_sig() -> Tuple[Any, ...]:
+        sig = []
+        for s in insts:
+            b = exchange.get_last_price_book(s)
+            bb = b.bids[0].price if (b and b.bids) else None
+            ba = b.asks[0].price if (b and b.asks) else None
+            sig.append((bb, ba))
+        return tuple(sig)
+
     try:
         while max_ticks is None or ticks < max_ticks:
             if cfg.session_duration_sec > 0 and (time.monotonic() - t_start) >= cfg.session_duration_sec + 5.0:
@@ -623,6 +636,7 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
                         if new_ex.is_connected():
                             exchange = new_ex
                             strat.ex = new_ex
+                            last_bbo_sig = None
                             logger.info("Reconnected to Optibook with fresh client on attempt %d!", attempt + 1)
                             break
                     except Exception as exc:
@@ -633,6 +647,16 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
 
             if cfg.mock_mode and hasattr(exchange, "step_market"):
                 exchange.step_market()
+            else:
+                # Event-driven 2ms wake-up on local RAM book change (0 req/s cost)
+                cur_sig = _bbo_sig()
+                now_m = time.monotonic()
+                if cur_sig == last_bbo_sig and (now_m - last_step_t) < 0.05:
+                    time.sleep(0.002)
+                    continue
+                last_bbo_sig = cur_sig
+                last_step_t = now_m
+
             try:
                 strat.step()
             except Exception as exc:
@@ -641,11 +665,12 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
                 continue
 
             ticks += 1
-            if mlog is not None and ticks % 4 == 0:
+            now_m = time.monotonic()
+            if mlog is not None and (now_m - last_csv_t) >= 0.20:
+                last_csv_t = now_m
                 books_snap = {s: exchange.get_last_price_book(s) for s in insts}
                 mlog.record(books_snap, {}, [])
 
-            now_m = time.monotonic()
             if (now_m - last_log_t) >= 8.0 or (cfg.mock_mode and ticks % 50 == 0):
                 last_log_t = now_m
                 pos = exchange.get_positions()
@@ -659,7 +684,9 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
                     gross,
                     nonzero,
                 )
-            if not cfg.mock_mode or max_ticks is None:
+            if not cfg.mock_mode:
+                time.sleep(0.002)
+            elif max_ticks is None:
                 time.sleep(0.05)
     except KeyboardInterrupt:
         logger.info("Interrupted — cancelling open orders and disconnecting")
