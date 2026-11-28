@@ -116,8 +116,9 @@ class CounterpartyToxicityEngine:
                 else:
                     sharp_sv += 0.25 * sgn * vol
             else:
-                # Anonymous ticks (e.g. backtest CSV without buyer/seller columns)
-                sharp_sv += 0.20 * sgn * vol
+                # Anonymous ticks (live API / backtest CSVs carry no buyer/seller): no counterparty info,
+                # so contribute NO sharp/noise signal (treating all anonymous aggressors as sharp = noise chasing).
+                continue
 
         return sharp_sv, noise_sv, shield_dir
 
