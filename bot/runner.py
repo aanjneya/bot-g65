@@ -554,12 +554,14 @@ class BacktestBot:
 
 
 def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None) -> None:
-    """Run any `module:Class` Strategy Lab winner against live Optibook or MockExchange."""
+    """Run any `module:Class` Strategy Lab winner against live Optibook or MockExchange with auto-reconnect."""
     bot_dir = os.path.dirname(os.path.abspath(__file__))
     if bot_dir not in sys.path:
         sys.path.insert(0, bot_dir)
     if cfg.session_duration_sec > 0:
         os.environ["SESSION_DURATION_SEC"] = str(cfg.session_duration_sec)
+    else:
+        os.environ["SESSION_DURATION_SEC"] = "0"
 
     mod_name, cls_name = spec.split(":")
     mod = __import__(mod_name)
@@ -568,23 +570,95 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
     cfg.max_position_lots = 100
     exchange = build_exchange(cfg)
     exchange.connect()
+
+    # Defense-in-depth price_change_limit guard on insert_order
+    orig_insert = exchange.insert_order
+    last_tight_mid: Dict[str, float] = {}
+
+    def safe_insert_order(inst, *, price, volume, side, order_type="limit"):
+        b = exchange.get_last_price_book(inst)
+        if b and b.bids and b.asks and (float(b.asks[0].price) - float(b.bids[0].price)) <= 3.0:
+            last_tight_mid[inst] = 0.5 * (float(b.bids[0].price) + float(b.asks[0].price))
+        ref = last_tight_mid.get(inst)
+        if ref and ref > 0:
+            max_dev = min(3.5, max(1.5, 0.06 * abs(ref)))
+            lo = round(max(0.1, ref - max_dev), 1)
+            hi = round(ref + max_dev, 1)
+            price = round(max(lo, min(hi, float(price))), 1)
+        return orig_insert(inst, price=price, volume=volume, side=side, order_type=order_type)
+
+    exchange.insert_order = safe_insert_order
     strat = cls(exchange)
+    insts = list(getattr(strat, "insts", [])) or sorted(exchange.get_tradable_instruments().keys())
+
+    mlog: Optional[MarketLogger] = None
+    if cfg.enable_csv_logging:
+        log_dir = cfg.csv_log_dir or os.path.join("data", "lab_" + datetime.now().strftime("%d_%H%M%S"))
+        mlog = MarketLogger(log_dir)
+        logger.info("Embedded CSV logger active -> %s", log_dir)
+
     logger.info("Strategy Lab live: %s (mock=%s, session=%ss)", spec, cfg.mock_mode, int(cfg.session_duration_sec))
     ticks = 0
+    t_start = time.monotonic()
+    last_log_t = t_start
     try:
-        while exchange.is_connected() and (max_ticks is None or ticks < max_ticks):
+        while max_ticks is None or ticks < max_ticks:
+            if cfg.session_duration_sec > 0 and (time.monotonic() - t_start) >= cfg.session_duration_sec + 5.0:
+                logger.info("Session duration (%ss) completed — stopping cleanly.", int(cfg.session_duration_sec))
+                break
+            if not exchange.is_connected():
+                if cfg.mock_mode:
+                    break
+                logger.warning("Exchange disconnected — reconnecting in 2s (preserving strategy state)...")
+                for attempt in range(30):
+                    time.sleep(2.0)
+                    try:
+                        exchange.connect()
+                        if exchange.is_connected():
+                            logger.info("Reconnected to Optibook on attempt %d!", attempt + 1)
+                            break
+                    except Exception as exc:
+                        logger.warning("Reconnect attempt %d failed: %s", attempt + 1, exc)
+                if not exchange.is_connected():
+                    logger.error("Failed to reconnect after 30 attempts — exiting.")
+                    break
+
             if cfg.mock_mode and hasattr(exchange, "step_market"):
                 exchange.step_market()
-            strat.step()
+            try:
+                strat.step()
+            except Exception as exc:
+                logger.warning("Strategy step error (will retry next tick): %s", exc)
+                time.sleep(0.25)
+                continue
+
             ticks += 1
-            if ticks % 50 == 0:
-                logger.info("tick=%d pnl=%.2f pos=%s", ticks, exchange.get_pnl(), exchange.get_positions())
+            if mlog is not None and ticks % 4 == 0:
+                books_snap = {s: exchange.get_last_price_book(s) for s in insts}
+                mlog.record(books_snap, {}, [])
+
+            now_m = time.monotonic()
+            if (now_m - last_log_t) >= 8.0 or (cfg.mock_mode and ticks % 50 == 0):
+                last_log_t = now_m
+                pos = exchange.get_positions()
+                gross = sum(abs(int(v)) for v in pos.values())
+                nonzero = {k: int(v) for k, v in sorted(pos.items()) if int(v) != 0}
+                logger.info(
+                    "[%s] t=%.0fs pnl=%+.2f gross=%d pos=%s",
+                    cls_name,
+                    now_m - t_start,
+                    exchange.get_pnl(),
+                    gross,
+                    nonzero,
+                )
             if not cfg.mock_mode or max_ticks is None:
                 time.sleep(0.05)
     except KeyboardInterrupt:
         logger.info("Interrupted — cancelling open orders and disconnecting")
     finally:
-        for inst_id in getattr(strat, "insts", []):
+        if mlog is not None:
+            mlog.close()
+        for inst_id in insts:
             try:
                 exchange.delete_orders(inst_id)
             except Exception:

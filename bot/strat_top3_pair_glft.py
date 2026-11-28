@@ -13,6 +13,7 @@ Quantitative Paradigm (Multi-Asset Avellaneda-Stoikov / GLFT Optimal Control `r 
 from __future__ import annotations
 
 import math
+import os
 from collections import deque
 from typing import Dict, Optional
 
@@ -64,6 +65,10 @@ class BlockPairGLFTBot(SmartOptibookEngine):
         self.mid_hist: Dict[str, deque] = {s: deque(maxlen=350) for s in self.insts}
         self.lead_hist: Dict[str, deque] = {s: deque(maxlen=650) for s in LEADERS}
         self.lead_ema: Dict[str, Dict[float, float]] = {s: {} for s in LEADERS}
+        self.t_start: Optional[float] = None
+        raw_sess = float(os.environ.get("SESSION_DURATION_SEC", "0") or 0.0)
+        # Only arm final-75s endgame glidepath for real long sessions (>=10 min)
+        self.session_sec = raw_sess if raw_sess >= 600.0 else 0.0
         self.last_t: Optional[float] = None
 
     def _fol_reservation_skew(self, q_fol: int, q_lead: int, beta: float) -> float:
@@ -84,8 +89,20 @@ class BlockPairGLFTBot(SmartOptibookEngine):
 
     def step(self):
         now = self.now()
+        if self.t_start is None:
+            self.t_start = now
         dt = 0.20 if self.last_t is None else max(0.05, min(1.0, now - self.last_t))
         self.last_t = now
+
+        cap_scale = 1.0
+        endgame_skew_mult = 1.0
+        endgame_ioc = False
+        if self.session_sec > 0.0:
+            rem = self.session_sec - (now - self.t_start)
+            if rem <= 75.0:
+                cap_scale = max(0.0, (rem - 12.0) / 63.0)
+                endgame_skew_mult = 3.0
+                endgame_ioc = rem <= 10.0
 
         books, bbo_mids, intact_hm, lead_px, micro, sobi = {}, {}, {}, {}, {}, {}
         for s in self.insts:
@@ -118,6 +135,7 @@ class BlockPairGLFTBot(SmartOptibookEngine):
                     self.lead_hist[s].append((now, hm, self.lead_ema[s][0.50], self.lead_ema[s][1.00]))
 
         positions = self.ex.get_positions()
+        eff_pos_lim = max(0, int(round(POS_LIMIT * cap_scale)))
         fol_plan = []
 
         for s in ("NBIS", "CRWV", "SNDK"):
@@ -162,7 +180,7 @@ class BlockPairGLFTBot(SmartOptibookEngine):
             bb, ba = bids[0][0], asks[0][0]
             pos = int(positions.get(s, 0))
             q_lead = int(positions.get(lead, 0))
-            res = fv - self._fol_reservation_skew(pos, q_lead, beta)
+            res = fv - self._fol_reservation_skew(pos, q_lead, beta) * endgame_skew_mult
 
             b_hsp = self.ENTRY_HSP if pos >= 0 else self.EXIT_HSP
             a_hsp = self.ENTRY_HSP if pos <= 0 else self.EXIT_HSP
@@ -176,20 +194,33 @@ class BlockPairGLFTBot(SmartOptibookEngine):
                 else:
                     ap = r1(bp + TICK)
 
+            ot_b = ot_a = "limit"
+            if endgame_ioc:
+                bv = max(0, -pos)
+                av = max(0, pos)
+                if bv > 0:
+                    bp = r1(ba + 0.5)
+                    ot_b = "ioc"
+                if av > 0:
+                    ap = max(TICK, r1(bb - 0.5))
+                    ot_a = "ioc"
+                fol_plan.append((abs(pos), s, fv, bids, asks, (bp, bv) if bv > 0 else None, (ap, av) if av > 0 else None, ot_b, ot_a))
+                continue
+
             cross_b = sum(v for p, v in asks if p <= bp + EPS)
             cross_a = sum(v for p, v in bids if p >= ap - EPS)
 
-            if cross_b > 0:
-                bv = min(POS_LIMIT - pos, cross_b + self.BASE_CLIP)
-            elif fv - bp >= 0.025:
-                bv = min(POS_LIMIT - pos, max(-pos, self.BASE_CLIP) if pos < 0 else self.BASE_CLIP)
+            if cross_b > 0 and pos < eff_pos_lim:
+                bv = min(eff_pos_lim - pos, cross_b + self.BASE_CLIP)
+            elif fv - bp >= 0.025 and pos < eff_pos_lim:
+                bv = min(eff_pos_lim - pos, max(-pos, self.BASE_CLIP) if pos < 0 else self.BASE_CLIP)
             else:
                 bv = max(0, -pos)
 
-            if cross_a > 0:
-                av = min(POS_LIMIT + pos, cross_a + self.BASE_CLIP)
-            elif ap - fv >= 0.025:
-                av = min(POS_LIMIT + pos, max(pos, self.BASE_CLIP) if pos > 0 else self.BASE_CLIP)
+            if cross_a > 0 and pos > -eff_pos_lim:
+                av = min(eff_pos_lim + pos, cross_a + self.BASE_CLIP)
+            elif ap - fv >= 0.025 and pos > -eff_pos_lim:
+                av = min(eff_pos_lim + pos, max(pos, self.BASE_CLIP) if pos > 0 else self.BASE_CLIP)
             else:
                 av = max(0, pos)
 
@@ -202,11 +233,11 @@ class BlockPairGLFTBot(SmartOptibookEngine):
                     bv = min(bv, 100); av = min(av, 100)
 
             urg = max(cross_b * max(0.01, fv - ba), cross_a * max(0.01, bb - fv))
-            fol_plan.append((urg, s, fv, bids, asks, (bp, bv) if bv > 0 else None, (ap, av) if av > 0 else None))
+            fol_plan.append((urg, s, fv, bids, asks, (bp, bv) if bv > 0 else None, (ap, av) if av > 0 else None, ot_b, ot_a))
 
         fol_plan.sort(key=lambda x: x[0], reverse=True)
-        for _, s, fv, bids, asks, wb, wa in fol_plan:
-            self.execute_quote_pair(s, fv, bids, asks, wb, wa, "limit", "limit", reserve=0, keep_touch_hyst=True)
+        for _, s, fv, bids, asks, wb, wa, ot_b, ot_a in fol_plan:
+            self.execute_quote_pair(s, fv, bids, asks, wb, wa, ot_b, ot_a, reserve=0, keep_touch_hyst=not endgame_ioc)
 
         positions = self.ex.get_positions()
         for s in ("AVGO", "NVDA", "VRT", "MU"):
@@ -217,7 +248,14 @@ class BlockPairGLFTBot(SmartOptibookEngine):
                 continue
             bb, ba = bids[0][0], asks[0][0]
             pos = int(positions.get(s, 0))
-            shsp, mhsp, xhsp, cap, mclip, pure_ioc = self.LEAD_CFG[s]
+            shsp, mhsp, xhsp, raw_cap, mclip, pure_ioc = self.LEAD_CFG[s]
+            cap = int(round(raw_cap * cap_scale))
+
+            if endgame_ioc:
+                wb_ioc = (r1(ba + 0.5), -pos) if pos < 0 else None
+                wa_ioc = (max(TICK, r1(bb - 0.5)), pos) if pos > 0 else None
+                self.execute_quote_pair(s, 0.5 * (bb + ba), bids, asks, wb_ioc, wa_ioc, "ioc", "ioc", reserve=2)
+                continue
 
             if s not in intact_hm:
                 if pos == 0:
@@ -228,7 +266,7 @@ class BlockPairGLFTBot(SmartOptibookEngine):
                 hm, wb, wa = intact_hm[s]
                 fv = hm + 0.22 * micro[s] + 0.03 * sobi[s]
 
-            res = fv - self._lead_reservation_skew(s, pos, positions)
+            res = fv - self._lead_reservation_skew(s, pos, positions) * endgame_skew_mult
             sb_px = min(r1(wa - TICK), floor_tick(res - shsp))
             sa_px = max(r1(wb + TICK), ceil_tick(res + shsp))
             cross_b = sum(v for p, v in asks if p <= sb_px + EPS and p < wa - EPS) if s in intact_hm else 0

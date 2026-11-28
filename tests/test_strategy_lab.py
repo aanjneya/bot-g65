@@ -54,6 +54,32 @@ class TestStrategyLabTop6(unittest.TestCase):
                             self.assertLess(max(bids), min(asks), f"{label} self-crossed resting orders on {inst_id}")
                     self.assertLessEqual(len(strat.req_ts), 24, f"{label} exceeded 24 req/s safety cap")
 
+    def test_block_pair_glft_endgame_glidepath_flattens_positions(self):
+        orig_sess = os.environ.get("SESSION_DURATION_SEC")
+        os.environ["SESSION_DURATION_SEC"] = "1800"
+        try:
+            ex = MockExchange(max_pos=100, seed=42)
+            ex.connect()
+            strat = BlockPairGLFTBot(ex)
+            strat.t_start = strat.now()
+            # Trade normally for 20 ticks
+            for _ in range(20):
+                ex.step_market()
+                strat.step()
+            # Jump into final 5s of 1800s session (advance 1s per tick so req/s budget resets cleanly)
+            strat.t_start = strat.now() - 1794.0
+            for _ in range(6):
+                strat.req_ts.clear()
+                ex.step_market()
+                strat.step()
+            rem_gross = sum(abs(v) for v in ex.get_positions().values())
+            self.assertEqual(rem_gross, 0, f"Expected 0 gross inventory in endgame IOC phase, got {rem_gross}")
+        finally:
+            if orig_sess is None:
+                os.environ.pop("SESSION_DURATION_SEC", None)
+            else:
+                os.environ["SESSION_DURATION_SEC"] = orig_sess
+
 
 if __name__ == "__main__":
     unittest.main()
