@@ -567,27 +567,28 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
     mod = __import__(mod_name)
     cls = getattr(mod, cls_name)
 
+    def _wrap_safe_exchange(ex_obj: Any) -> Any:
+        orig_insert = ex_obj.insert_order
+        last_tight_mid: Dict[str, float] = {}
+
+        def safe_insert_order(inst, *, price, volume, side, order_type="limit"):
+            b = ex_obj.get_last_price_book(inst)
+            if b and b.bids and b.asks and (float(b.asks[0].price) - float(b.bids[0].price)) <= 3.0:
+                last_tight_mid[inst] = 0.5 * (float(b.bids[0].price) + float(b.asks[0].price))
+            ref = last_tight_mid.get(inst)
+            if ref and ref > 0:
+                max_dev = min(3.5, max(1.5, 0.06 * abs(ref)))
+                lo = round(max(0.1, ref - max_dev), 1)
+                hi = round(ref + max_dev, 1)
+                price = round(max(lo, min(hi, float(price))), 1)
+            return orig_insert(inst, price=price, volume=volume, side=side, order_type=order_type)
+
+        ex_obj.insert_order = safe_insert_order
+        return ex_obj
+
     cfg.max_position_lots = 100
-    exchange = build_exchange(cfg)
+    exchange = _wrap_safe_exchange(build_exchange(cfg))
     exchange.connect()
-
-    # Defense-in-depth price_change_limit guard on insert_order
-    orig_insert = exchange.insert_order
-    last_tight_mid: Dict[str, float] = {}
-
-    def safe_insert_order(inst, *, price, volume, side, order_type="limit"):
-        b = exchange.get_last_price_book(inst)
-        if b and b.bids and b.asks and (float(b.asks[0].price) - float(b.bids[0].price)) <= 3.0:
-            last_tight_mid[inst] = 0.5 * (float(b.bids[0].price) + float(b.asks[0].price))
-        ref = last_tight_mid.get(inst)
-        if ref and ref > 0:
-            max_dev = min(3.5, max(1.5, 0.06 * abs(ref)))
-            lo = round(max(0.1, ref - max_dev), 1)
-            hi = round(ref + max_dev, 1)
-            price = round(max(lo, min(hi, float(price))), 1)
-        return orig_insert(inst, price=price, volume=volume, side=side, order_type=order_type)
-
-    exchange.insert_order = safe_insert_order
     strat = cls(exchange)
     insts = list(getattr(strat, "insts", [])) or sorted(exchange.get_tradable_instruments().keys())
 
@@ -609,13 +610,20 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
             if not exchange.is_connected():
                 if cfg.mock_mode:
                     break
-                logger.warning("Exchange disconnected — reconnecting in 2s (preserving strategy state)...")
+                logger.warning("Exchange disconnected — creating fresh Exchange client in 3s (preserving strategy state)...")
+                try:
+                    exchange.disconnect()
+                except Exception:
+                    pass
                 for attempt in range(30):
-                    time.sleep(2.0)
+                    time.sleep(3.0)
                     try:
-                        exchange.connect()
-                        if exchange.is_connected():
-                            logger.info("Reconnected to Optibook on attempt %d!", attempt + 1)
+                        new_ex = _wrap_safe_exchange(build_exchange(cfg))
+                        new_ex.connect()
+                        if new_ex.is_connected():
+                            exchange = new_ex
+                            strat.ex = new_ex
+                            logger.info("Reconnected to Optibook with fresh client on attempt %d!", attempt + 1)
                             break
                     except Exception as exc:
                         logger.warning("Reconnect attempt %d failed: %s", attempt + 1, exc)
