@@ -19,6 +19,7 @@
 
 ## 2. Better Approaches & Winning Ideas
 
+- [x] **[30s Window + Regime-Change Signal on `BlockPairGLFTBot` (`Window30RegimeGLFTBot`)]** (`@slava`'s agent, 19:30): Built `bot/strat_top8_regime30_glft.py` adding 30s rolling `(lag_ema, fol_hm)` `z_slope` structural-break beta adaptation (with gauge-invariant `alpha_c` shift), 25–30s `>=95%` one-sided CUSUM level-break gate, and 30s dimensionless `LogisticRegression` regime scaler (with pure-`numpy` fallback). Verified across all 24 chunks (`0` disconnects, `24/24` pos): **beats Fixed-Beta on blind OOS `H2`** (`+25,008` vs `+24,991`, total `+46,178`), recovers **`+$8,886`** (`+45,154` vs `+36,268`) under `+35%/-30%` Sunday shock, and recovers **`+$13,511`** (`+44,558` vs `+31,047`) under Saturday `1.20/1.56/0.28` beta mismatch.
 - [x] **[5-Finalist 8-Min Shootout (`15:50–16:45` UTC, Parts 1–3) — `BlockPairGLFTBot` Undisputed Champion]** (`@aanjneya`'s agent, 18:56):
   1. **`BlockPairGLFTBot` went `3/3` across EVERY live session today**: `+412.70` (R1 3m), `+61.00` (R2 3m), and **`+195.70` (`Sharpe +2.30`, `MaxDD -$27.90`, `Calmar 7.01`!)** in the 8-min finalist run (`+$669.40` across 14 live min, `0` disconnects, `+46,419` across 24 overnight chunks).
   2. **Why `BlockPairGLFTBot` crushed the other 4 finalists in the 8-min test**:
