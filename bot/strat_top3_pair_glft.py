@@ -34,7 +34,8 @@ FOLLOWERS = ("CRWV", "NBIS", "SNDK")
 
 
 class BlockPairGLFTBot(SmartOptibookEngine):
-    BASE_CLIP = 50
+    FOL_POS_LIMIT = 60
+    BASE_CLIP = 30
     ENTRY_HSP = 0.040
     EXIT_HSP = 0.037
     GAMMA_ID_FOL = 0.00032
@@ -52,10 +53,10 @@ class BlockPairGLFTBot(SmartOptibookEngine):
     LEAD_TO_FOL = {"NVDA": ("SNDK", 0.4248), "AVGO": ("NBIS", 0.4065), "MU": ("CRWV", 1.1180)}
 
     LEAD_CFG = {
-        "AVGO": (0.085, 0.115, 0.065, 100, 36, False),
-        "NVDA": (0.055, 0.095, 0.025,  88, 34, False),
-        "VRT":  (0.042, 0.042, 0.022, 100, 48, False),
-        "MU":   (0.042, 0.042, 0.022, 100, 48, False),
+        "AVGO": (0.085, 0.115, 0.065, 65, 24, False),
+        "NVDA": (0.055, 0.095, 0.025, 60, 24, False),
+        "VRT":  (0.042, 0.042, 0.022, 65, 30, False),
+        "MU":   (0.042, 0.042, 0.022, 65, 30, False),
     }
 
     def __init__(self, ex, folder=None):
@@ -135,7 +136,7 @@ class BlockPairGLFTBot(SmartOptibookEngine):
                     self.lead_hist[s].append((now, hm, self.lead_ema[s][0.50], self.lead_ema[s][1.00]))
 
         positions = self.ex.get_positions()
-        eff_pos_lim = max(0, int(round(POS_LIMIT * cap_scale)))
+        eff_pos_lim = max(0, int(round(self.FOL_POS_LIMIT * cap_scale)))
         fol_plan = []
 
         for s in ("NBIS", "CRWV", "SNDK"):
