@@ -53,18 +53,18 @@ class BlockPairGLFTBot(SmartOptibookEngine):
     LEAD_TO_FOL = {"NVDA": ("SNDK", 0.4248), "AVGO": ("NBIS", 0.4065), "MU": ("CRWV", 1.1180)}
 
     LEAD_CFG = {
-        "AVGO": (0.085, 0.115, 0.065, 65, 24, False),
-        "NVDA": (0.055, 0.095, 0.025, 60, 24, False),
-        "VRT":  (0.042, 0.042, 0.022, 65, 30, False),
-        "MU":   (0.042, 0.042, 0.022, 65, 30, False),
+        "AVGO": (0.085, 0.115, 0.065, 65, 24, True),
+        "NVDA": (0.055, 0.095, 0.025, 60, 24, True),
+        "VRT":  (0.042, 0.042, 0.022, 65, 30, True),
+        "MU":   (0.042, 0.042, 0.022, 65, 30, True),
     }
 
     def __init__(self, ex, folder=None):
         self._init_core(ex)
         self.alpha: Dict[str, float] = {}
         self.obs: Dict[str, int] = {}
-        self.mid_hist: Dict[str, deque] = {s: deque(maxlen=350) for s in self.insts}
-        self.lead_hist: Dict[str, deque] = {s: deque(maxlen=650) for s in LEADERS}
+        self.mid_hist: Dict[str, deque] = {s: deque(maxlen=2000) for s in self.insts}
+        self.lead_hist: Dict[str, deque] = {s: deque(maxlen=4000) for s in LEADERS}
         self.lead_ema: Dict[str, Dict[float, float]] = {s: {} for s in LEADERS}
         self.t_start: Optional[float] = None
         raw_sess = float(os.environ.get("SESSION_DURATION_SEC", "0") or 0.0)
@@ -92,7 +92,7 @@ class BlockPairGLFTBot(SmartOptibookEngine):
         now = self.now()
         if self.t_start is None:
             self.t_start = now
-        dt = 0.20 if self.last_t is None else max(0.05, min(1.0, now - self.last_t))
+        dt = 0.20 if self.last_t is None else max(0.002, min(1.0, now - self.last_t))
         self.last_t = now
 
         cap_scale = 1.0
