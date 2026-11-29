@@ -688,7 +688,7 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
                     betas_info,
                 )
             if not cfg.mock_mode or max_ticks is None:
-                time.sleep(0.02)
+                time.sleep(0.012)
     except KeyboardInterrupt:
         logger.info("Interrupted — cancelling open orders and disconnecting")
     finally:
