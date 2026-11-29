@@ -46,7 +46,8 @@ from strat_common_exec import (
 from strat_top3_pair_glft import FOLLOWERS, LEADERS
 from strat_top8_regime30_glft import Window30RegimeGLFTBot
 
-NOISE_BOTS = frozenset({"PrudentPoultry", "JazzyJellies", "GroovyGrapefruits"})
+NOISE_BOTS = frozenset({"PrudentPoultry", "JazzyJellies"})
+ORACLE_BOT = "GroovyGrapefruits"
 HOUSE_MM = "LivelyLasagnas"
 
 

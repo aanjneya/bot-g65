@@ -673,16 +673,22 @@ def _run_lab_strategy(spec: str, cfg: BotConfig, max_ticks: Optional[int] = None
                 pos = exchange.get_positions()
                 gross = sum(abs(int(v)) for v in pos.values())
                 nonzero = {k: int(v) for k, v in sorted(pos.items()) if int(v) != 0}
+                betas_info = ""
+                if hasattr(strat, "ret_betas"):
+                    betas_info = " betas=" + ",".join(
+                        f"{k}:{v.b_cur:.2f}" for k, v in sorted(strat.ret_betas.items())
+                    )
                 logger.info(
-                    "[%s] t=%.0fs pnl=%+.2f gross=%d pos=%s",
+                    "[%s] t=%.0fs pnl=%+.2f gross=%d pos=%s%s",
                     cls_name,
                     now_m - t_start,
                     exchange.get_pnl(),
                     gross,
                     nonzero,
+                    betas_info,
                 )
             if not cfg.mock_mode or max_ticks is None:
-                time.sleep(0.05)
+                time.sleep(0.02)
     except KeyboardInterrupt:
         logger.info("Interrupted — cancelling open orders and disconnecting")
     finally:
