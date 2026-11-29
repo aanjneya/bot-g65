@@ -153,8 +153,8 @@ class Rank1PredatorBot(Window30RegimeGLFTBot):
     POLLS_TRADE_TICKS = True
 
     # Two-tier follower capacity: small 26-lot passive maker cap + huge 85-lot jump-cascade IOC sniper cap!
-    FOL_MAKER_CAP = 26
-    FOL_SNIPE_CAP = 40
+    FOL_MAKER_CAP = 40
+    FOL_SNIPE_CAP = 80
     BASE_CLIP = 18
     ENTRY_HSP = 0.062
     EXIT_HSP = 0.018
