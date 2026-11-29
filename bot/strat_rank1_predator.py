@@ -154,7 +154,7 @@ class Rank1PredatorBot(Window30RegimeGLFTBot):
 
     # Two-tier follower capacity: small 26-lot passive maker cap + huge 85-lot jump-cascade IOC sniper cap!
     FOL_MAKER_CAP = 26
-    FOL_SNIPE_CAP = 85
+    FOL_SNIPE_CAP = 40
     BASE_CLIP = 18
     ENTRY_HSP = 0.062
     EXIT_HSP = 0.018
@@ -180,11 +180,11 @@ class Rank1PredatorBot(Window30RegimeGLFTBot):
 
     # (snipe_edge, snipe_cap, maker_hsp, maker_cap, mclip, max_join_q, allow_passive_entry)
     LEAD_CFG_V3 = {
-        "AVGO": (0.048, 60, 0.120,  0,  0,  0, False),  # Pure IOC wall-dislocation sniper (ZERO passive jump risk!)
-        "AMD":  (0.048, 60, 0.120,  0,  0,  0, False),  # Pure IOC wall-dislocation sniper (ZERO passive jump risk!)
-        "MU":   (0.048, 55, 0.088, 24, 15, 85, True),   # IOC sniper + calm wide-edge Maker
-        "NVDA": (0.048, 55, 0.088, 26, 16, 90, True),   # IOC sniper + calm wide-edge Maker
-        "VRT":  (0.048, 55, 0.088, 24, 15, 80, True),   # IOC sniper + calm wide-edge Maker
+        "AVGO": (0.048, 0, 0.120,  0,  0,  0, False),   # Sniping disabled: lost -430 in recording backtest
+        "AMD":  (0.048, 0, 0.120,  0,  0,  0, False),   # Sniping disabled: lost -495 in recording backtest
+        "MU":   (0.048, 30, 0.088, 24, 15, 85, True),
+        "NVDA": (0.048, 30, 0.088, 26, 16, 90, True),
+        "VRT":  (0.048, 30, 0.088, 24, 15, 80, True),
     }
 
     def __init__(self, ex, folder=None):
